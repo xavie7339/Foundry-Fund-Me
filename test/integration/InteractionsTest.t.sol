@@ -5,6 +5,7 @@ import {Test, console} from "forge-std/Test.sol";
 import {FundMe} from "../../src/FundMe.sol";
 import {DeployFundMe} from "../../script/DeployFundMe.s.sol";
 import {FundFundMe} from "../../script/Interactions.s.sol";
+import {WithdrawFundMe} from "../../script/Interactions.s.sol";
 
 
 
@@ -25,7 +26,12 @@ contract InteractionsTest is Test {
     function testUserCanFundInteractions() public {
         FundFundMe fundFundMe = new FundFundMe();
         fundFundMe.fundFundMe(address(fundMe));
-        uint256 amountFunded = fundMe.getAddressToAmountFunded(USER);
-        assertEq(amountFunded, SEND_VALUE);
+        assertEq(address(fundMe).balance, SEND_VALUE);
+    }
+
+    function testUserCanWithdrawInteractions() public {
+        WithdrawFundMe withdrawFundMe = new WithdrawFundMe();
+        withdrawFundMe.withdrawFundMe(address(fundMe));
+        assertEq(address(fundMe).balance, 0);
     }
 }
